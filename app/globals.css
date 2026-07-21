@@ -1,26 +1,244 @@
 @import "tailwindcss";
 
+/*
+ * Bella Italia — "Tuscan Editorial" design system.
+ *
+ * A warm, editorial palette inspired by a Florentine trattoria: ivory paper,
+ * deep olive, rich terracotta, soft charcoal, and wine-inspired darks.
+ * Typography pairs a characterful editorial serif (Fraunces) with a refined
+ * modern sans (Manrope). All visual values live here so sections stay
+ * purely presentational and themeable from one place.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm ivory paper backgrounds */
+  --ivory: #f7f2e9;
+  --cream: #efe7d6;
+
+  /* Soft warm charcoal type */
+  --charcoal: #2a2620;
+  --taupe: #6b6253;
+
+  /* Sand borders */
+  --sand: #e2d8c6;
+  --sand-strong: #d3c6af;
+
+  /* Deep olive — the sophisticated Italian green */
+  --olive: #3a4626;
+  --olive-deep: #2c361b;
+
+  /* Rich terracotta — the conversion accent */
+  --terracotta: #c2603d;
+  --terracotta-deep: #a84e2f;
+
+  /* Wine-inspired darks */
+  --wine: #3d2125;
+  --wine-deep: #2c171a;
+
+  /* Gold / ochre highlight for stars + fine details */
+  --gold: #b08334;
+
+  /* Semantic tokens (mapped into Tailwind below) */
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --muted: var(--taupe);
+  --border: var(--sand);
+  --accent: var(--terracotta);
+  --accent-foreground: #fbf6ee;
+  --surface: var(--cream);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-surface: var(--surface);
+
+  /* Extended palette tokens (usable as bg-olive, text-terracotta, etc.) */
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-charcoal: var(--charcoal);
+  --color-taupe: var(--taupe);
+  --color-sand: var(--sand);
+  --color-sand-strong: var(--sand-strong);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-wine: var(--wine);
+  --color-wine-deep: var(--wine-deep);
+  --color-gold: var(--gold);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+
+  --container-content: 80rem;
+
+  /* Warm, layered shadows — never harsh black */
+  --shadow-soft: 0 1px 2px rgba(74, 56, 32, 0.04), 0 8px 24px -12px rgba(74, 56, 32, 0.12);
+  --shadow-card: 0 2px 4px rgba(74, 56, 32, 0.04), 0 24px 48px -20px rgba(74, 56, 32, 0.18);
+  --shadow-float: 0 8px 16px -8px rgba(74, 56, 32, 0.12), 0 40px 80px -32px rgba(74, 56, 32, 0.26);
+
+  --radius-card: 1.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  /* Offset sticky nav height when jumping to anchors. */
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Subtle paper warmth — a faint radial glow at the top */
+  background-image: radial-gradient(
+    1200px 600px at 50% -10%,
+    rgba(194, 96, 61, 0.05),
+    transparent 60%
+  );
+  background-attachment: fixed;
+}
+
+/* Editorial display type defaults */
+.font-display {
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+/* Respect reduced motion preferences for Framer Motion driven animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Accessible focus ring used across interactive elements. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* Hide scrollbar utility for horizontal scroll regions (e.g. testimonials). */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* --- Decorative + editorial utilities ---------------------------------- */
+
+/* Elegant centered ornament divider: a fine rule with a diamond glyph. */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  color: var(--sand-strong);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: 4rem;
+  background: currentColor;
+  opacity: 0.7;
+}
+.ornament__glyph {
+  width: 0.5rem;
+  height: 0.5rem;
+  transform: rotate(45deg);
+  border: 1px solid currentColor;
+  opacity: 0.8;
+}
+
+/* Editorial drop cap for the About opening paragraph. */
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.78;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--terracotta);
+  font-weight: 500;
+}
+
+/* Balanced heading wrapping. */
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Subtle film-grain noise overlay for dark, atmospheric sections. */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hairline leader dots used in the menu between name and price. */
+.leader {
+  flex: 1;
+  margin: 0 0.75rem;
+  border-bottom: 1px dotted var(--sand-strong);
+  transform: translateY(-0.25rem);
+}
+
+/* Premium button shine sweep used on hover. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-18deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.shine:hover::after {
+  left: 140%;
+}
+
+/* Soft image vignette helper for atmospheric photography frames. */
+.vignette {
+  box-shadow: inset 0 0 120px rgba(44, 23, 26, 0.45);
 }
